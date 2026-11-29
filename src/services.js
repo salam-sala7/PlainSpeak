@@ -85,7 +85,7 @@ export function register({
           experience_years,
           language,
         },
-        emailRedirectTo: new URL("/login?setup=1", window.location.origin).href,
+        emailRedirectTo: new URL("/login?setup=1", "https://plainspeak-demo.netlify.app").href,
       },
     }),
   );
