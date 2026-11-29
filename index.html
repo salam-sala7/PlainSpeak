@@ -1,12 +1,131 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Understand the words in your documents, share clear explanations, and find a professional when you need one.">
-    <meta name="theme-color" content="#f7f7f1">
-    <link rel="icon" href="/favicon.svg">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Understand the words in your documents, share clear explanations, and find a professional when you need one."
+    />
+    <meta name="theme-color" content="#FFF9EF" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/startup.css" />
+    <script>
+      try {
+        const dark = JSON.parse(localStorage.getItem("ps-pref-dark"));
+        if (dark ?? matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content =
+            "#0A0F0D";
+        }
+        const access = JSON.parse(localStorage.getItem("ps-pref-access"));
+        if (access?.motion)
+          document.documentElement.dataset.reduceMotion = "true";
+        if (access?.contrast)
+          document.documentElement.dataset.contrast = "true";
+      } catch {}
+    </script>
     <title>PlainSpeak</title>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+  <body>
+    <div class="ps-startup" aria-hidden="true">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 112 120"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="arch" x2="100%" y1="100%" y2="0%">
+            <stop offset="0.00" stop-color="#064934" />
+            <stop offset="0.33" stop-color="#087F5B" />
+            <stop offset="0.67" stop-color="#BFE3D1" />
+            <stop offset="1.00" stop-color="#39A982" />
+          </linearGradient>
+          <mask
+            id="draw-arch"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="112"
+            height="120"
+          >
+            <path
+              class="ps-trace ps-trace-arch"
+              d="M16 54C22 15 58 12 79 24C108 41 86 72 53 64"
+              pathLength="1"
+              fill="none"
+              stroke="white"
+              stroke-width="32"
+              stroke-linecap="round"
+            />
+          </mask>
+          <linearGradient id="stem" x2="100%" y1="100%" y2="0%">
+            <stop offset="0.00" stop-color="#064934" />
+            <stop offset="0.50" stop-color="#087F5B" />
+            <stop offset="1.00" stop-color="#91C9AA" />
+          </linearGradient>
+          <mask
+            id="draw-stem"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="112"
+            height="120"
+          >
+            <path
+              class="ps-trace ps-trace-stem"
+              d="M74 58C52 54 38 69 38 85V119"
+              pathLength="1"
+              fill="none"
+              stroke="white"
+              stroke-width="26"
+              stroke-linecap="round"
+            />
+          </mask>
+          <linearGradient id="ribbon" x2="100%" y1="100%" y2="0%">
+            <stop offset="0.00" stop-color="#D7EBDD" />
+            <stop offset="0.25" stop-color="#39A982" />
+            <stop offset="0.50" stop-color="#064934" />
+            <stop offset="0.75" stop-color="#91C9AA" />
+            <stop offset="1.00" stop-color="#FFF9EF" />
+          </linearGradient>
+          <mask
+            id="draw-ribbon"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="112"
+            height="120"
+          >
+            <path
+              class="ps-trace ps-trace-ribbon"
+              d="M76 23C89 44 47 42 25 56C10 65 16 75 30 80"
+              pathLength="1"
+              fill="none"
+              stroke="white"
+              stroke-width="35"
+              stroke-linecap="round"
+            />
+          </mask>
+        </defs>
+        <path
+          d="M20 48C22 24 39 12 59 12C77 12 99 23 101 42C103 62 84 76 62 70L59 58C78 58 89 49 84 39C79 26 53 23 38 31C29 36 23 42 20 48Z"
+          fill="url(#arch)"
+          mask="url(#draw-arch)"
+        />
+        <path
+          d="M74 59C57 60 46 69 46 84V101L31 116V84C31 66 44 53 61 56Z"
+          fill="url(#stem)"
+          mask="url(#draw-stem)"
+        />
+        <path
+          d="M29 78C3 70 5 57 23 46C42 35 72 31 74 24C88 29 93 38 82 47C69 58 35 59 24 67C20 71 24 76 29 78Z"
+          fill="url(#ribbon)"
+          mask="url(#draw-ribbon)"
+        />
+      </svg>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

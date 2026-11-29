@@ -1,0 +1,253 @@
+/* Toolbar: theme-aware green controls and accessible keyboard focus. */
+.ps-site-header {
+  --toolbar-green: var(--ps-primary);
+  --toolbar-soft: var(--pale);
+}
+html[data-theme="dark"] .ps-site-header {
+  --toolbar-green: var(--ps-jade);
+  --toolbar-soft: var(--pale);
+}
+.ps-site-header :focus-visible {
+  outline: 2px solid var(--toolbar-green) !important;
+  outline-offset: 3px !important;
+}
+.ps-site-header .ps-header-search:focus-within {
+  border-color: var(--toolbar-green);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--toolbar-green) 18%, transparent);
+}
+.ps-site-header .ps-header-search input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.ps-site-header .ps-header-search input {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ps-language-picker {
+  position: relative;
+  flex: none;
+}
+.ps-language-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--pale);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.ps-language-options {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.55rem);
+  min-width: 145px;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ps-surface);
+  box-shadow: 0 12px 32px #0003;
+  z-index: 110;
+  animation: ps-menu-in 0.16s ease-out;
+}
+.ps-language-options[hidden] {
+  display: none;
+}
+.ps-language-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.ps-language-options button:is(:hover, [aria-pressed="true"]),
+.ps-site-header
+  :is(
+    .ps-language-button,
+    .ps-header-account,
+    .ps-control:not(.ps-access-trigger)
+  ):is(:hover, [aria-expanded="true"]) {
+  background: var(--toolbar-soft);
+  color: var(--toolbar-green);
+  border-color: var(--toolbar-green);
+}
+.ps-site-header .ps-access-trigger,
+.ps-site-header .ps-access-trigger:is(:hover, :focus, [aria-expanded="true"]) {
+  background: #1765c1 !important;
+  color: white !important;
+  border-color: #1765c1 !important;
+}
+.ps-tooltip {
+  position: relative;
+}
+.ps-tooltip[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 120;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 0.36rem 0.65rem;
+  border-radius: 8px;
+  background: #087f5b;
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 4px 12px #0003;
+  transition:
+    opacity 0.16s,
+    transform 0.16s;
+}
+.ps-tooltip[data-tooltip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@keyframes ps-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+html[data-contrast="true"] .ps-site-header :focus-visible {
+  outline-color: #ffdf00 !important;
+}
+html[data-contrast="true"] .ps-language-options {
+  background: #000;
+  border-color: white;
+}
+@media (max-width: 450px) {
+  .ps-language-button {
+    padding-inline: 0.45rem;
+    gap: 0.2rem;
+  }
+  .ps-language-button > svg:first-child {
+    display: none;
+  }
+  .ps-tooltip[data-tooltip]::after {
+    top: calc(100% + 8px);
+  }
+}
+
+/* Keep the original brand palette and give the header two fine accent lines. */
+.ps-site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--ps-accent);
+  pointer-events: none;
+}
+.ps-site-header::after {
+  pointer-events: none;
+}
+.ps-site-header,
+.ps-site-header .nav,
+.ps-site-header .nav-actions,
+.ps-site-header .ps-preferences {
+  overflow: visible;
+}
+.ps-site-header .nav-actions,
+.ps-site-header .ps-preferences {
+  align-items: center;
+  gap: 0.5rem;
+}
+.ps-site-header .ps-language-button {
+  min-height: 44px;
+}
+.ps-tooltip[data-tooltip][aria-expanded="true"]::after {
+  opacity: 0;
+}
+.ps-site-header .ps-header-account[data-tooltip]::after {
+  left: auto;
+  right: 0;
+  transform: translateY(-4px);
+}
+.ps-site-header
+  .ps-header-account[data-tooltip]:is(:hover, :focus-visible)::after {
+  transform: translateY(0);
+}
+[dir="rtl"] .ps-site-header .ps-header-account[data-tooltip]::after {
+  right: auto;
+  left: 0;
+}
+html[data-contrast="true"] .ps-tooltip[data-tooltip]::after {
+  background: #000;
+  color: #fff;
+  border: 1px solid #fff;
+}
+@media (max-width: 450px) {
+  .ps-site-header .nav-actions,
+  .ps-site-header .ps-preferences {
+    gap: 0.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-tooltip[data-tooltip]::after {
+    transition: none;
+  }
+  .ps-language-options {
+    animation: none;
+  }
+}
+
+/* Navbar and tooltip fix */
+
+.ps-site-header::before {
+  content: none !important;
+  display: none !important;
+}
+
+.ps-site-header {
+  border-top: none !important;
+  overflow: visible !important;
+}
+
+.ps-tooltip[data-tooltip]::after {
+  top: calc(100% + 22px) !important;
+  z-index: 9999 !important;
+  background: #087f5b;
+  color: #ffffff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ps-site-header::after {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
+.ps-site-header .nav {
+  position: relative;
+  z-index: 2;
+}
+
+.ps-tooltip:is(:hover, :focus-visible) {
+  z-index: 150;
+}
+
+.ps-language-picker:has([aria-expanded="true"]) {
+  z-index: 200;
+}
