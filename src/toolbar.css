@@ -251,3 +251,73 @@ html[data-contrast="true"] .ps-tooltip[data-tooltip]::after {
 .ps-language-picker:has([aria-expanded="true"]) {
   z-index: 200;
 }
+
+/* Community guest login */
+
+.ps-community-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 20px;
+  margin: 16px 0;
+  border: 1px solid rgba(8,127,91,.22);
+  border-radius: 16px;
+  background: rgba(8,127,91,.045);
+  text-align: start;
+}
+
+.ps-community-login-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ps-community-login-copy strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ps-community-login-copy span {
+  font-size: 13px;
+  opacity: .75;
+}
+
+.ps-community-login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #087F5B !important;
+  color: #fff !important;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background .2s, transform .2s;
+}
+
+.ps-community-login-button:hover {
+  background: #066B4D !important;
+  transform: translateY(-2px);
+}
+
+.ps-community-login-button:focus-visible {
+  outline: 2px solid #087F5B;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .ps-community-login {
+    padding: 14px;
+  }
+
+  .ps-community-login-button {
+    width: 100%;
+  }
+}
+

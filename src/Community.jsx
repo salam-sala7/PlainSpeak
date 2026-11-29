@@ -320,9 +320,19 @@ export default function Community({ session }) {
           {!personId && (
             <>
               {!id && (
-                <Link to="/login" state={{ from: "/community" }}>
-                  {t("Log in to participate")}
-                </Link>
+                <div className="ps-community-login">
+                  <div className="ps-community-login-copy">
+                    <strong>{t("Join our community")}</strong>
+                    <span>{t("Log in to participate")}</span>
+                  </div>
+                  <Link
+                    className="ps-community-login-button"
+                    to="/login"
+                    state={{ from: "/community" }}
+                  >
+                    {t("Log in")}
+                  </Link>
+                </div>
               )}
               {id && !me && <Link to="/profile">{w.finish}</Link>}
               <nav className="social-quick ps-dash-quick">
